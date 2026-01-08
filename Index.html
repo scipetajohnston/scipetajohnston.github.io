@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aluminum: The Metal of Motion</title>
+    
+    <!-- Fonts: Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --ls-green: #004d40;
+            --ls-gold: #FFD700;
+            --ls-white: #FFFFFF;
+            --ls-off-white: #f4f7f6;
+            --text-dark: #2c3e50;
+            --transition: all 0.4s ease-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--ls-off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-gold { color: var(--ls-gold); }
+        .text-green { color: var(--ls-green); }
+
+        /* --- HERO SECTION & ATOMIC DATA --- */
+        header {
+            background-color: var(--ls-green);
+            color: var(--ls-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .element-card {
+            border: 3px solid var(--ls-gold);
+            padding: 20px;
+            width: 160px;
+            height: 160px;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .element-card:hover { transform: scale(1.05); }
+
+        .atomic-number { font-size: 1.2rem; position: absolute; top: 10px; left: 10px; }
+        .atomic-mass { font-size: 0.9rem; position: absolute; top: 10px; right: 10px; }
+        .symbol { font-size: 4rem; font-weight: 700; align-self: center; color: var(--ls-gold); }
+        .name { font-size: 1rem; align-self: center; margin-top: -5px; }
+
+        header h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        header p { font-size: 1.2rem; max-width: 600px; opacity: 0.9; }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 60px;
+            animation: bounce 2s infinite;
+            color: var(--ls-gold);
+        }
+
+        /* --- TIMELINE CSS --- */
+        .timeline {
+            position: relative;
+            margin: 50px auto;
+        }
+
+        /* The vertical line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--ls-green);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .tl-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            opacity: 0; /* Hidden for animation */
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .tl-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Circles on the line */
+        .tl-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--ls-white);
+            border: 4px solid var(--ls-gold);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        .right::after { left: -10px; }
+
+        /* Content box */
+        .content {
+            padding: 25px;
+            background-color: var(--ls-white);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--ls-green);
+        }
+
+        .content h3 { color: var(--ls-green); margin-bottom: 10px; }
+        .content .date { color: #777; font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 10px; }
+        
+        /* Specific styling for Precious Metal era */
+        .precious-era { border-left-color: var(--ls-gold); }
+        
+        /* --- SECTIONS: LOCAL CONTEXT, SAFETY, REFLECTION --- */
+        .info-section {
+            background: white;
+            margin: 20px 0;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .local-context {
+            background: linear-gradient(135deg, #004d40 0%, #00695c 100%);
+            color: white;
+        }
+        .local-context h2 { color: var(--ls-gold); }
+
+        .safety-box {
+            border: 2px dashed var(--ls-green);
+            background-color: #e8f5e9;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .reaction-eq {
+            font-family: 'Courier New', monospace;
+            background: #222;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 15px 0;
+            border-left: 3px solid var(--ls-gold);
+        }
+
+        .icon-large {
+            font-size: 3rem;
+            color: var(--ls-gold);
+            margin-bottom: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--ls-green);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 5px solid var(--ls-gold);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            
+            .tl-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .tl-container::after { left: 21px; }
+            
+            .left::after, .right::after { left: 21px; }
+            
+            .right { left: 0%; }
+
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="element-card">
+            <span class="atomic-number">13</span>
+            <span class="symbol">Al</span>
+            <span class="name">Aluminum</span>
+            <span class="atomic-mass">26.982</span>
+        </div>
+        <h1>History of Aluminum</h1>
+        <p>From a metal more precious than gold to the foundation of modern infrastructure.</p>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </header>
+
+    <!-- INTRO & VALUE SHIFT -->
+    <div class="container section-padding">
+        <div class="text-center">
+            <h2 class="text-green">The Paradox of Value</h2>
+            <p style="max-width: 800px; margin: 20px auto;">
+                Aluminum is the most abundant metal in the Earth's crust (8%), yet for centuries it remained hidden, locked tightly in ore. When first isolated, it was considered a miracle metal—light, shiny, and tarnish-resistant. Napoleon III notoriously dined on aluminum plates while his guests used "common" gold. Today, thanks to science, it is everywhere.
+            </p>
+            <hr style="width: 100px; border: 2px solid var(--ls-gold); margin: 0 auto;">
+        </div>
+    </div>
+
+    <!-- TIMELINE SECTION -->
+    <div class="container">
+        <h2 class="text-center text-green">Chronicles of Discovery</h2>
+        <div class="timeline">
+            
+            <!-- Ancient History -->
+            <div class="tl-container left reveal-on-scroll">
+                <div class="content">
+                    <span class="date">5th Century BCE</span>
+                    <h3>Ancient Roots</h3>
+                    <p>Ancient Greeks and Romans used <em>alum</em> (an aluminum salt) as an astringent for medicine and a mordant for dyeing fabrics. They did not know the metal existed inside it.</p>
+                </div>
+            </div>
+
+            <!-- Discovery -->
+            <div class="tl-container right reveal-on-scroll">
+                <div class="content">
+                    <span class="date">1825</span>
+                    <h3>Oersted’s Isolation</h3>
+                    <p>Danish physicist <strong class="text-green">Hans Christian Oersted</strong> successfully reacted aluminum chloride with potassium amalgam, producing a tiny, impure lump of metal. He is credited as the first to isolate Aluminum.</p>
+                </div>
+            </div>
+
+            <!-- Refinement -->
+            <div class="tl-container left reveal-on-scroll">
+                <div class="content">
+                    <span class="date">1827 - 1845</span>
+                    <h3>Wöhler’s Powder</h3>
+                    <p>Friedrich Wöhler improved Oersted’s method, isolating pure aluminum powder. By 1845, he determined its density and lightness, sparking scientific interest.</p>
+                </div>
+            </div>
+
+            <!-- The Precious Era -->
+            <div class="tl-container right reveal-on-scroll">
+                <div class="content precious-era">
+                    <span class="date">1850s - 1880s</span>
+                    <h3>More Valuable than Gold</h3>
+                    <p>Because extraction was so difficult, Aluminum became a status symbol. The capstone of the <strong>Washington Monument</strong> (1884) was made of aluminum—a display of immense national wealth and technological prowess.</p>
+                </div>
+            </div>
+
+            <!-- The Revolution -->
+            <div class="tl-container left reveal-on-scroll">
+                <div class="content">
+                    <span class="date">1886</span>
+                    <h3>The Hall-Héroult Process</h3>
+                    <p>Two scientists, <strong>Charles Hall</strong> (USA) and <strong>Paul Héroult</strong> (France), independently and simultaneously discovered the electrolytic process to smelt aluminum cheaply. This dropped the price by 90% overnight.</p>
+                </div>
+            </div>
+
+            <!-- Industrial Impact -->
+            <div class="tl-container right reveal-on-scroll">
+                <div class="content">
+                    <span class="date">1903 - 1945</span>
+                    <h3>Taking Flight & War</h3>
+                    <p>The Wright Brothers used an aluminum block engine for the first flight because steel was too heavy. In WWI and WWII, aluminum became critical for aviation ("The Metal of Flight"), shifting global warfare strategies.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LOCAL CONTEXT: PHILIPPINES & WESTERN VISAYAS -->
+    <div class="container section-padding">
+        <div class="info-section local-context reveal-on-scroll">
+            <div class="text-center">
+                <i class="fas fa-hammer icon-large"></i>
+                <h2>Local Context: Western Visayas & The Philippines</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                <div>
+                    <h3 class="text-gold">The "Jeepney" Evolution</h3>
+                    <p>While early Jeepneys used leftover US Military steel, modern fabrication in the Philippines relies heavily on Aluminum and Galvanized Iron for the bodies and roofing. This lightweighting allows the iconic vehicles to traverse rough provincial roads efficiently.</p>
+                </div>
+                <div>
+                    <h3 class="text-gold">Visayan Craftsmanship</h3>
+                    <p>In Western Visayas, local industries utilize recycled aluminum to cast <em>"Kalderos"</em> (cooking pots) and intricate grill-work. The durability of aluminum roofing is also vital for homes in the region to withstand tropical typhoons, replacing traditional materials.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAFETY & EXPERIMENTATION (RUBRIC REQUIREMENT) -->
+    <div class="container section-padding">
+        <div class="safety-box reveal-on-scroll">
+            <div class="text-center">
+                <i class="fas fa-flask icon-large text-green"></i>
+                <h2 class="text-green">Safety & Experimentation</h2>
+                <p><strong>Experiment:</strong> Reaction of Aluminum with Hydrochloric Acid.</p>
+            </div>
+            
+            <div class="reaction-eq text-center" style="display:block;">
+                2Al(s) + 6HCl(aq) &rarr; 2AlCl<sub>3</sub>(aq) + 3H<sub>2</sub>(g)
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px;">
+                <div style="flex: 1; min-width: 250px;">
+                    <h4 class="text-green"><i class="fas fa-glasses"></i> PPE Requirements</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Safety Goggles (splash protection)</li>
+                        <li>Nitrile Gloves</li>
+                        <li>Lab Coat</li>
+                        <li>Fume Hood (H<sub>2</sub> gas is flammable)</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <h4 class="text-green"><i class="fas fa-exclamation-triangle"></i> Hazards</h4>
+                    <p>This reaction is <strong>exothermic</strong> (releases heat). The Hydrogen gas produced is highly flammable. Aluminum powder can be an explosion hazard if airborne.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANALYSIS & REFLECTION -->
+    <div class="container section-padding">
+        <h2 class="text-center text-green">Analysis: The Future of Sustainability</h2>
+        <p class="text-center" style="max-width: 800px; margin: 0 auto 30px auto;">
+            Aluminum is theoretically 100% recyclable without loss of quality. Recycling aluminum requires only <strong>5% of the energy</strong> needed to produce new aluminum from ore. As Western Visayas and the world urbanize, the shift from single-use plastics to infinitely recyclable aluminum is not just industrial—it is environmental stewardship.
+        </p>
+        <div class="text-center">
+            <i class="fas fa-recycle fa-3x text-green"></i>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3>Br. Johnston - ABM</h3>
+            <p>Created by Nicelle and Clark</p>
+            <div style="margin-top: 15px; font-size: 0.8rem; opacity: 0.7;">
+                &copy; 2024 La Salle Project. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY SCRIPT -->
+    <script>
+        // Simple Intersection Observer to trigger animations when scrolling
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                    }
+                });
+            }, observerOptions);
+
+            const hiddenElements = document.querySelectorAll('.reveal-on-scroll');
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+      </html>
